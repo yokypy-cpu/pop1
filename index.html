@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💕</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    color:white;
+    transition:1s;
+    overflow:hidden;
+}
+
+.container{
+    margin-top:18vh;
+    padding:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.modeBtn{
+    background:white;
+    color:#ff4b6e;
+}
+
+img{
+    width:220px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="content">
+    <h1>วันนี้เป็นวันพิเศษอะไรดีนะ? 🎁</h1>
+    <button class="modeBtn" onclick="birthdayMode()">🎂 วันเกิด</button>
+    <button class="modeBtn" onclick="valentineMode()">💘 วาเลนไทน์</button>
+</div>
+
+<script>
+
+function birthdayMode(){
+    document.body.style.background="linear-gradient(135deg,#667eea,#764ba2)";
+    document.getElementById("content").innerHTML=`
+        <h1>สุขสันต์วันเกิดนะ 🎂💜</h1>
+        <p>ขอให้ปีนี้เป็นปีที่ดีที่สุดของเธอ<br>
+        มีแต่ความสุข สมหวังทุกอย่างเลยนะ ✨<br><br>
+        และเค้าจะอยู่ข้างเธอเสมอ 💕</p>
+        <img src="https://i.imgur.com/4AiXzf8.jpeg">
+    `;
+    startEffect("🎉");
+}
+
+function valentineMode(){
+    document.body.style.background="linear-gradient(135deg,#ff758c,#ff7eb3)";
+    document.getElementById("content").innerHTML=`
+        <h1>Happy Valentine's Day 💘</h1>
+        <p>ขอบคุณที่เป็นคนพิเศษของเค้า<br>
+        ทุกวันมีความหมายเพราะมีเธอ ❤️<br><br>
+        รักเธอมากที่สุดเลยนะ 💖</p>
+        <img src="https://i.imgur.com/4AiXzf8.jpeg">
+    `;
+    startEffect("❤️");
+}
+
+function startEffect(symbol){
+    for(let i=0;i<40;i++){
+        let el=document.createElement("div");
+        el.className="heart";
+        el.innerHTML=symbol;
+        el.style.left=Math.random()*100+"vw";
+        el.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
